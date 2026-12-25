@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22",
+  "lastUpdated": "2026-12-25",
   "updateNote": "Daily update workflow: edit the destinations array with the net fares Vishal receives from the consolidator. Keep structure, then commit + push. Markup is applied automatically by the frontend — always store NET.",
   "markupRules": [
     {
@@ -411,23 +411,23 @@
           "fares": [
             {
               "date": "09 Jan",
-              "net": 24200
+              "net": 23900
             },
             {
               "date": "16,17 Jan",
-              "net": 25200
+              "net": 24900
             },
             {
               "date": "18 Jan",
-              "net": 24200
+              "net": 23900
             },
             {
               "date": "23,24 Jan",
-              "net": 25200
+              "net": 24900
             },
             {
               "date": "25 Jan",
-              "net": 25200
+              "net": 24900
             }
           ]
         },
@@ -554,15 +554,15 @@
             },
             {
               "date": "23 Jan - 29 Jan",
-              "net": 54999
+              "net": 52999
             },
             {
               "date": "30 Jan - 05 Feb",
-              "net": 54999
+              "net": 52999
             },
             {
               "date": "06 Feb - 12 Feb",
-              "net": 53999
+              "net": 52999
             },
             {
               "date": "20 Feb - 26 Feb",
@@ -713,16 +713,8 @@
           "baggage": "20 KG + 7 KG",
           "fares": [
             {
-              "date": "29 Dec",
-              "net": 16000
-            },
-            {
-              "date": "03 Jan",
-              "net": 15000
-            },
-            {
               "date": "07 Jan",
-              "net": 16000
+              "net": 15000
             },
             {
               "date": "09 Jan",
@@ -730,23 +722,23 @@
             },
             {
               "date": "17 Jan",
-              "net": 16000
+              "net": 15000
             },
             {
               "date": "21,23 Jan",
-              "net": 16000
+              "net": 15000
             },
             {
               "date": "24 Jan",
-              "net": 16000
+              "net": 15000
             },
             {
               "date": "28,30 Jan",
-              "net": 16000
+              "net": 15000
             },
             {
               "date": "31 Jan",
-              "net": 16000
+              "net": 15000
             }
           ]
         },
@@ -757,14 +749,6 @@
           "flights": "DMK 16:45 → DEL 19:40",
           "baggage": "20 KG + 7 KG",
           "fares": [
-            {
-              "date": "24 Dec (limited seats)",
-              "net": 11000
-            },
-            {
-              "date": "29 Dec",
-              "net": 16000
-            },
             {
               "date": "17 Jan",
               "net": 19000
@@ -885,11 +869,11 @@
           "fares": [
             {
               "date": "21 Jan",
-              "net": 20000
+              "net": 18500
             },
             {
               "date": "31 Jan",
-              "net": 20000
+              "net": 18500
             },
             {
               "date": "07 Feb",
@@ -1032,6 +1016,10 @@
               "net": 29900
             },
             {
+              "date": "08 Jan (NEW)",
+              "net": 31000
+            },
+            {
               "date": "10 Jan",
               "net": 26500
             },
@@ -1061,16 +1049,12 @@
           "baggage": "30 KG check-in + 7 KG cabin",
           "fares": [
             {
-              "date": "30-31 Dec (all flights)",
-              "net": 34000
+              "date": "31 Dec (all flights)",
+              "net": 31900
             },
             {
-              "date": "01 Jan (AI 929)",
-              "net": 34000
-            },
-            {
-              "date": "01 Jan (AI 915 / 995)",
-              "net": 36000
+              "date": "01 Jan (all flights)",
+              "net": 31900
             },
             {
               "date": "02 Jan (AI 995)",
@@ -1332,14 +1316,18 @@
           "fares": [
             {
               "date": "01 Jan",
-              "net": 12000
+              "net": 11000
             },
             {
               "date": "02,06 Jan",
-              "net": 12000
+              "net": 11000
             },
             {
-              "date": "08,09 Jan",
+              "date": "08 Jan",
+              "net": 11000
+            },
+            {
+              "date": "09 Jan",
               "net": 12000
             },
             {
@@ -1364,20 +1352,12 @@
           "baggage": "20 KG + 7 KG",
           "fares": [
             {
-              "date": "28 Dec",
-              "net": 14000
-            },
-            {
-              "date": "30 Dec",
-              "net": 17000
-            },
-            {
               "date": "01,02 Jan",
-              "net": 17000
+              "net": 15000
             },
             {
               "date": "04,06 Jan",
-              "net": 16000
+              "net": 15000
             },
             {
               "date": "08 Jan",
@@ -1578,6 +1558,79 @@
             {
               "date": "18 Jan",
               "net": 91000
+            }
+          ]
+        },
+        {
+          "airline": "LOT Polish Airlines",
+          "airlineLogo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/LOT_Polish_Airlines_logo.svg/512px-LOT_Polish_Airlines_logo.svg.png",
+          "route": "🆕 Delhi → Toronto (via Warsaw)",
+          "flights": "DEL 07:20 → WAW 11:05 · WAW 17:00 → YYZ 20:35",
+          "baggage": "46 KG check-in + 7 KG cabin",
+          "fares": [
+            {
+              "date": "10,11 Feb",
+              "net": 75000
+            },
+            {
+              "date": "12,13 Feb",
+              "net": 75000
+            },
+            {
+              "date": "14,16 Feb",
+              "net": 75000
+            },
+            {
+              "date": "17,22 Feb",
+              "net": 75000
+            },
+            {
+              "date": "01,02 Mar",
+              "net": 83000
+            },
+            {
+              "date": "03,04 Mar",
+              "net": 83000
+            },
+            {
+              "date": "05,06 Mar",
+              "net": 83000
+            },
+            {
+              "date": "07,08 Mar",
+              "net": 83000
+            },
+            {
+              "date": "09,10 Mar",
+              "net": 83000
+            },
+            {
+              "date": "12,13 Mar",
+              "net": 83000
+            },
+            {
+              "date": "14,15 Mar",
+              "net": 83000
+            },
+            {
+              "date": "16,17 Mar",
+              "net": 83000
+            },
+            {
+              "date": "18,19 Mar",
+              "net": 83000
+            },
+            {
+              "date": "20,21 Mar",
+              "net": 83000
+            },
+            {
+              "date": "22,23 Mar",
+              "net": 83000
+            },
+            {
+              "date": "24,29 Mar",
+              "net": 83000
             }
           ]
         }
@@ -1846,39 +1899,39 @@
           "fares": [
             {
               "date": "01 Jan",
-              "net": 60000
+              "net": 51000
             },
             {
               "date": "02 Jan",
-              "net": 61000
+              "net": 55000
             },
             {
               "date": "03 Jan",
-              "net": 62000
+              "net": 60000
             },
             {
               "date": "04 Jan",
-              "net": 68000
+              "net": 63000
             },
             {
               "date": "05 Jan",
-              "net": 69000
+              "net": 66000
             },
             {
               "date": "06 Jan",
-              "net": 70000
+              "net": 69000
             },
             {
               "date": "07 Jan",
-              "net": 71000
+              "net": 73000
             },
             {
               "date": "08 Jan",
-              "net": 72000
+              "net": 75000
             },
             {
               "date": "09 Jan",
-              "net": 73000
+              "net": 77000
             },
             {
               "date": "10,11 Jan",
@@ -1887,6 +1940,39 @@
             {
               "date": "12-23 Jan (all dates)",
               "net": 78000
+            }
+          ]
+        },
+        {
+          "airline": "Air India",
+          "airlineLogo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Air_India_Logo.svg/512px-Air_India_Logo.svg.png",
+          "route": "🆕 Delhi → Sydney (direct non-stop)",
+          "flights": "DEL 01:30 → SYD 19:45 (direct non-stop)",
+          "baggage": "30 KG check-in + 7 KG cabin",
+          "fares": [
+            {
+              "date": "20,21 Jan",
+              "net": 68000
+            },
+            {
+              "date": "22,23 Jan",
+              "net": 68000
+            },
+            {
+              "date": "24,25 Jan",
+              "net": 68000
+            },
+            {
+              "date": "26,27 Jan",
+              "net": 68000
+            },
+            {
+              "date": "28,29 Jan",
+              "net": 68000
+            },
+            {
+              "date": "30,31 Jan",
+              "net": 68000
             }
           ]
         },
@@ -1945,23 +2031,23 @@
           "fares": [
             {
               "date": "06 Jan",
-              "net": 51900
+              "net": 47900
             },
             {
               "date": "11 Jan",
-              "net": 57900
+              "net": 52900
             },
             {
               "date": "20 Jan",
-              "net": 73000
+              "net": 63000
             },
             {
               "date": "25 Jan",
-              "net": 73000
+              "net": 63000
             },
             {
               "date": "27 Jan",
-              "net": 73000
+              "net": 68000
             }
           ]
         },
