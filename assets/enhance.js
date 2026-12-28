@@ -19,81 +19,13 @@
   }
 
   /* ═══ 2. GOLD OFFERS MARQUEE (top of every page) ═══ */
-  function initMarquee(){
-    if(document.getElementById('ve-marquee'))return;
-    var deals=[
-      '🇬🇪 <b>Georgia</b> 6D visa-free from <b>₹45,000</b>',
-      '🇹🇭 <b>Thailand</b> visa-free from <b>₹35,000</b>',
-      '🇦🇪 <b>Dubai</b> 5D from <b>₹32,000</b>',
-      '🇮🇩 <b>Bali</b> 6D from <b>₹38,000</b>',
-      '🇨🇦 <b>Canada flights</b> return from <b>₹55,000</b> — Price Match Guarantee',
-      '🇻🇳 <b>Vietnam</b> 7D from <b>₹42,000</b>',
-      '🏔️ <b>Kashmir</b> 5D from <b>₹8,499</b>',
-      '📞 Call <b>+91 70096 59048</b> for instant quotes'
-    ];
-    var track='<span>'+deals.join('</span><span>✦</span><span>')+'</span>';
-    var bar=document.createElement('div');
-    bar.id='ve-marquee';
-    bar.innerHTML='<div class="ve-mq-track">'+track+track+'</div>';
-    document.body.insertBefore(bar,document.body.firstChild);
-    // Push the fixed nav below the marquee so they don't overlap
-    var nav=document.querySelector('nav');
-    if(nav){ nav.style.top='34px'; }
-    document.documentElement.style.setProperty('--ve-mq-h','34px');
-    // Add a style tag to offset nav.scrolled too
-    if(!document.getElementById('ve-mq-offset')){
-      var st=document.createElement('style'); st.id='ve-mq-offset';
-      st.textContent='nav{top:34px!important}@media(max-width:768px){#ve-marquee{font-size:11px}nav{top:32px!important}}';
-      document.head.appendChild(st);
-    }
-  }
+
 
   /* ═══ 3. SOCIAL PROOF TOASTS ═══ */
-  function initToasts(){
-    try{
-      if(sessionStorage.getItem('veToastDone'))return;
-    }catch(e){return;}
-    var msgs=[
-      ['Simran','Mohali','Georgia package ₹45,000'],
-      ['Rahul','Chandigarh','Canada flight enquiry'],
-      ['Priya & Karan','Panchkula','Bali honeymoon ₹85,000'],
-      ['Harpreet','Ludhiana','Thailand group tour'],
-      ['Aman','Zirakpur','Dubai 5D package'],
-      ['Neha','Kharar','Vietnam 7D package']
-    ];
-    var idx=0,shown=0;
-    var toast=document.createElement('div');
-    toast.id='ve-toast';
-    document.body.appendChild(toast);
-    function show(){
-      if(shown>=3){try{sessionStorage.setItem('veToastDone','1');}catch(e){}return;}
-      var m=msgs[Math.floor(Math.random()*msgs.length)];
-      toast.innerHTML='<div class="ve-toast-ico">✈️</div><div><b>'+m[0]+'</b> from '+m[1]+' enquired about<br/><b>'+m[2]+'</b> · just now</div><div class="ve-toast-x" onclick="this.parentElement.classList.remove(\'ve-show\');try{sessionStorage.setItem(\'veToastDone\',1)}catch(e){}">✕</div>';
-      toast.classList.add('ve-show');
-      shown++;
-      setTimeout(function(){toast.classList.remove('ve-show');},6000);
-      if(shown<3)setTimeout(show,22000);
-    }
-    setTimeout(show,9000);
-  }
+
 
   /* ═══ 4. LIGHT PARALLAX on hero backgrounds ═══ */
-  function initParallax(){
-    var hero=document.querySelector('.dest-hero,.pkg-hero,.hero');
-    if(!hero)return;
-    var bg=hero.querySelector('.dest-hero-bg,.pkg-hero-bg,.hero-img');
-    if(!bg)return;
-    var ticking=false;
-    window.addEventListener('scroll',function(){
-      if(ticking)return;
-      ticking=true;
-      requestAnimationFrame(function(){
-        var y=window.scrollY;
-        if(y<900)bg.style.transform='translateY('+(y*0.25)+'px) scale(1.05)';
-        ticking=false;
-      });
-    },{passive:true});
-  }
+
 
 
   /* Self-injected styles (work on every page incl. homepage) */
@@ -108,22 +40,22 @@
 
   /* ═══ 5. DESTINATION EXPERIENCE — "You've arrived" feel ═══ */
   var VE_DEST = {
-    'georgia':{n:'Georgia',tz:4,temp:'18-28°C',cur:'1 GEL ≈ ₹31',best:'Apr-Jun, Sep-Oct',facts:[['🍷','Georgia is the birthplace of wine — 8,000 years of winemaking, older than France or Italy'],['🏔️','Kazbegi\'s Gergeti Church sits at 2,170m with Mt Kazbek (5,047m) towering behind it'],['🆓','Visa-FREE for Indians holding valid US/UK/Schengen/UAE visas — just board and fly']],love:'"Switzerland ke views, Goa ke prices — aur visa ki tension zero."'},
-    'sri-lanka':{n:'Sri Lanka',tz:5.5,temp:'26-31°C',cur:'1 LKR ≈ ₹0.28',best:'Dec-Mar',facts:[['🚂','The Kandy-Ella train ride through tea country is rated among the world\'s most beautiful'],['🐘','Minneriya hosts "The Gathering" — 300+ wild elephants in one place, Asia\'s biggest'],['🏖️','From beach to misty mountains in 4 hours — two climates in one small island']],love:'"Ek hi trip mein beach, safari, heritage aur hill station — sab kuch."'},
-    'bali':{n:'Bali',tz:8,temp:'26-30°C',cur:'1000 IDR ≈ ₹5.3',best:'Apr-Oct',facts:[['🛕','Bali has over 20,000 temples — it\'s called the Island of the Gods for a reason'],['🌾','Tegallalang rice terraces use a 1,200-year-old irrigation system (UNESCO listed)'],['🏄','Visa on arrival for Indians — beaches, waterfalls and beach clubs from day one']],love:'"Honeymoon ho ya friends trip — Bali kabhi disappoint nahi karta."'},
-    'dubai':{n:'Dubai',tz:4,temp:'24-38°C',cur:'1 AED ≈ ₹23',best:'Nov-Mar',facts:[['🏗️','Burj Khalifa is 828m tall — you can watch sunset twice: once from ground, once from top'],['🏜️','Desert safari with dune bashing, camel rides and BBQ dinner is 30 min from downtown'],['🛍️','Dubai Mall has 1,200+ shops, an aquarium and an ice rink — under one roof']],love:'"3.5 ghante ki flight, aur aap future mein pahunch jaate ho."'},
-    'thailand':{n:'Thailand',tz:7,temp:'27-33°C',cur:'1 THB ≈ ₹2.4',best:'Nov-Apr',facts:[['🆓','Visa-FREE for Indians — just passport and fly, 30-day stay'],['🏝️','Phi Phi Islands\' Maya Bay (The Beach movie) reopened with crystal-clear limited entry'],['🍜','Bangkok street food is Michelin-rated — pad thai from ₹80']],love:'"India se sabse aasaan international trip — visa-free, sasta, mast."'},
-    'vietnam':{n:'Vietnam',tz:7,temp:'25-33°C',cur:'1000 VND ≈ ₹3.4',best:'Oct-Apr',facts:[['🛶','Ha Long Bay has 1,600 limestone islands rising from emerald water (UNESCO)'],['🏮','Hoi An\'s lantern-lit old town looks like a movie set every single evening'],['💰','E-visa in 3 days, beer at ₹40, 5-star meals under ₹500 — unbeatable value']],love:'"Sabse underrated destination — jo jaata hai, wapas jaana chahta hai."'},
-    'kashmir':{n:'Kashmir',tz:5.5,temp:'15-25°C',cur:'INR — ghar ki currency',best:'Mar-Oct',facts:[['🛶','Dal Lake shikara rides at sunrise — the Himalayas reflected in still water'],['🚡','Gulmarg Gondola is the world\'s 2nd highest cable car (3,980m)'],['🌷','Asia\'s largest tulip garden blooms here every April — 1.5 million flowers']],love:'"Jannat dekhne ke liye passport nahi chahiye."'},
-    'ladakh':{n:'Ladakh',tz:5.5,temp:'10-22°C',cur:'INR',best:'Jun-Sep',facts:[['🏔️','Khardung La at 5,359m — one of the world\'s highest motorable passes'],['💙','Pangong Lake changes colour from blue to green to grey through the day'],['🧲','Magnetic Hill defies gravity — your car appears to roll uphill']],love:'"Yahan ka silence bhi ek experience hai."'},
-    'azerbaijan':{n:'Azerbaijan',tz:4,temp:'15-30°C',cur:'1 AZN ≈ ₹49',best:'Apr-Jun, Sep-Oct',facts:[['🔥','Yanar Dag — a hillside that has been burning naturally for 4,000 years'],['🏙️','Baku\'s Flame Towers light up like fire every night — futuristic meets ancient'],['🌋','Azerbaijan has 400 of the world\'s 1,000 mud volcanoes']],love:'"Europe ka feel, aadhi cost mein — aur e-visa sirf 3 din mein."'},
-    'kazakhstan':{n:'Kazakhstan',tz:5,temp:'15-30°C',cur:'1 KZT ≈ ₹0.18',best:'May-Sep',facts:[['🏔️','Big Almaty Lake sits at 2,511m — turquoise water surrounded by snow peaks'],['🏙️','Almaty has ski resorts 25 minutes from the city centre'],['🚀','Baikonur Cosmodrome — where every human spaceflight to ISS launches']],love:'"Central Asia ka hidden gem — abhi jao, bheed se pehle."'},
-    'maldives':{n:'Maldives',tz:5,temp:'27-31°C',cur:'1 USD ≈ ₹84',best:'Nov-Apr',facts:[['🏝️','1,192 islands — only 200 inhabited. Your villa is literally ON the ocean'],['🐠','Swim with manta rays and whale sharks year-round at Hanifaru Bay'],['🆓','FREE visa on arrival for Indians — 4 hours from Indian airports']],love:'"Zindagi mein ek baar overwater villa — aur woh baar yahi hai."'},
-    'singapore':{n:'Singapore',tz:8,temp:'26-32°C',cur:'1 SGD ≈ ₹63',best:'Year-round',facts:[['🌳','Gardens by the Bay\'s Supertrees light up in a free nightly show'],['✈️','Changi Airport has a 40m indoor waterfall — the world\'s tallest'],['🎢','Sentosa packs Universal Studios, beaches and cable cars on one island']],love:'"Duniya ka sabse clean, sabse smooth city break."'},
-    'europe':{n:'Europe',tz:1,temp:'15-25°C',cur:'1 EUR ≈ ₹91',best:'Apr-Jun, Sep',facts:[['🗼','Paris, Rome, Amsterdam, Swiss Alps — one Schengen visa covers 27 countries'],['🚄','High-speed trains connect capitals in hours — no airport hassle between cities'],['🏰','Neuschwanstein Castle inspired Disney\'s logo — and it\'s real']],love:'"Ek visa, poora continent — bucket list ka boss level."'},
-    'turkey':{n:'Turkey',tz:3,temp:'15-30°C',cur:'1 TRY ≈ ₹2.5',best:'Apr-Jun, Sep-Oct',facts:[['🎈','Cappadocia\'s 100+ hot air balloons at sunrise — the world\'s most magical morning'],['🕌','Istanbul straddles two continents — breakfast in Europe, dinner in Asia'],['🏖️','Turquoise Coast beaches rival the Maldives at a third of the price']],love:'"East meets West — aur dono best."'},
-    'almaty':{n:'Almaty',tz:5,temp:'15-30°C',cur:'1 KZT ≈ ₹0.18',best:'May-Sep',facts:[['🏔️','Big Almaty Lake sits at 2,511m — turquoise water surrounded by snow peaks'],['⛷️','Shymbulak ski resort is 25 minutes from the city centre'],['🍎','Almaty means "father of apples" — apples originated here']],love:'"Central Asia ka hidden gem — abhi jao, bheed se pehle."'},
-    'baku':{n:'Baku',tz:4,temp:'15-30°C',cur:'1 AZN ≈ ₹49',best:'Apr-Jun, Sep-Oct',facts:[['🔥','Yanar Dag — a hillside burning naturally for 4,000 years'],['🏙️','Flame Towers light up like fire every night'],['🏛️','Old City (Icherisheher) is a UNESCO site with 12th-century walls']],love:'"Europe ka feel, aadhi cost mein."'}
+    'georgia':{n:'Georgia',tz:4,temp:'18-28°C',best:'Apr-Jun, Sep-Oct',facts:[['🍷','Georgia is the birthplace of wine — 8,000 years of winemaking, older than France or Italy'],['🏔️','Kazbegi\'s Gergeti Church sits at 2,170m with Mt Kazbek (5,047m) towering behind it'],['🆓','Visa-FREE for Indians holding valid US/UK/Schengen/UAE visas — just board and fly']],love:'"Switzerland ke views, Goa ke prices — aur visa ki tension zero."'},
+    'sri-lanka':{n:'Sri Lanka',tz:5.5,temp:'26-31°C',best:'Dec-Mar',facts:[['🚂','The Kandy-Ella train ride through tea country is rated among the world\'s most beautiful'],['🐘','Minneriya hosts "The Gathering" — 300+ wild elephants in one place, Asia\'s biggest'],['🏖️','From beach to misty mountains in 4 hours — two climates in one small island']],love:'"Ek hi trip mein beach, safari, heritage aur hill station — sab kuch."'},
+    'bali':{n:'Bali',tz:8,temp:'26-30°C',best:'Apr-Oct',facts:[['🛕','Bali has over 20,000 temples — it\'s called the Island of the Gods for a reason'],['🌾','Tegallalang rice terraces use a 1,200-year-old irrigation system (UNESCO listed)'],['🏄','Visa on arrival for Indians — beaches, waterfalls and beach clubs from day one']],love:'"Honeymoon ho ya friends trip — Bali kabhi disappoint nahi karta."'},
+    'dubai':{n:'Dubai',tz:4,temp:'24-38°C',best:'Nov-Mar',facts:[['🏗️','Burj Khalifa is 828m tall — you can watch sunset twice: once from ground, once from top'],['🏜️','Desert safari with dune bashing, camel rides and BBQ dinner is 30 min from downtown'],['🛍️','Dubai Mall has 1,200+ shops, an aquarium and an ice rink — under one roof']],love:'"3.5 ghante ki flight, aur aap future mein pahunch jaate ho."'},
+    'thailand':{n:'Thailand',tz:7,temp:'27-33°C',best:'Nov-Apr',facts:[['🆓','Visa-FREE for Indians — just passport and fly, 30-day stay'],['🏝️','Phi Phi Islands\' Maya Bay (The Beach movie) reopened with crystal-clear limited entry'],['🍜','Bangkok street food is Michelin-rated — pad thai from ₹80']],love:'"India se sabse aasaan international trip — visa-free, sasta, mast."'},
+    'vietnam':{n:'Vietnam',tz:7,temp:'25-33°C',best:'Oct-Apr',facts:[['🛶','Ha Long Bay has 1,600 limestone islands rising from emerald water (UNESCO)'],['🏮','Hoi An\'s lantern-lit old town looks like a movie set every single evening'],['💰','E-visa in 3 days, beer at ₹40, 5-star meals under ₹500 — unbeatable value']],love:'"Sabse underrated destination — jo jaata hai, wapas jaana chahta hai."'},
+    'kashmir':{n:'Kashmir',tz:5.5,temp:'15-25°C',best:'Mar-Oct',facts:[['🛶','Dal Lake shikara rides at sunrise — the Himalayas reflected in still water'],['🚡','Gulmarg Gondola is the world\'s 2nd highest cable car (3,980m)'],['🌷','Asia\'s largest tulip garden blooms here every April — 1.5 million flowers']],love:'"Jannat dekhne ke liye passport nahi chahiye."'},
+    'ladakh':{n:'Ladakh',tz:5.5,temp:'10-22°C',best:'Jun-Sep',facts:[['🏔️','Khardung La at 5,359m — one of the world\'s highest motorable passes'],['💙','Pangong Lake changes colour from blue to green to grey through the day'],['🧲','Magnetic Hill defies gravity — your car appears to roll uphill']],love:'"Yahan ka silence bhi ek experience hai."'},
+    'azerbaijan':{n:'Azerbaijan',tz:4,temp:'15-30°C',best:'Apr-Jun, Sep-Oct',facts:[['🔥','Yanar Dag — a hillside that has been burning naturally for 4,000 years'],['🏙️','Baku\'s Flame Towers light up like fire every night — futuristic meets ancient'],['🌋','Azerbaijan has 400 of the world\'s 1,000 mud volcanoes']],love:'"Europe ka feel, aadhi cost mein — aur e-visa sirf 3 din mein."'},
+    'kazakhstan':{n:'Kazakhstan',tz:5,temp:'15-30°C',best:'May-Sep',facts:[['🏔️','Big Almaty Lake sits at 2,511m — turquoise water surrounded by snow peaks'],['🏙️','Almaty has ski resorts 25 minutes from the city centre'],['🚀','Baikonur Cosmodrome — where every human spaceflight to ISS launches']],love:'"Central Asia ka hidden gem — abhi jao, bheed se pehle."'},
+    'maldives':{n:'Maldives',tz:5,temp:'27-31°C',best:'Nov-Apr',facts:[['🏝️','1,192 islands — only 200 inhabited. Your villa is literally ON the ocean'],['🐠','Swim with manta rays and whale sharks year-round at Hanifaru Bay'],['🆓','FREE visa on arrival for Indians — 4 hours from Indian airports']],love:'"Zindagi mein ek baar overwater villa — aur woh baar yahi hai."'},
+    'singapore':{n:'Singapore',tz:8,temp:'26-32°C',best:'Year-round',facts:[['🌳','Gardens by the Bay\'s Supertrees light up in a free nightly show'],['✈️','Changi Airport has a 40m indoor waterfall — the world\'s tallest'],['🎢','Sentosa packs Universal Studios, beaches and cable cars on one island']],love:'"Duniya ka sabse clean, sabse smooth city break."'},
+    'europe':{n:'Europe',tz:1,temp:'15-25°C',best:'Apr-Jun, Sep',facts:[['🗼','Paris, Rome, Amsterdam, Swiss Alps — one Schengen visa covers 27 countries'],['🚄','High-speed trains connect capitals in hours — no airport hassle between cities'],['🏰','Neuschwanstein Castle inspired Disney\'s logo — and it\'s real']],love:'"Ek visa, poora continent — bucket list ka boss level."'},
+    'turkey':{n:'Turkey',tz:3,temp:'15-30°C',best:'Apr-Jun, Sep-Oct',facts:[['🎈','Cappadocia\'s 100+ hot air balloons at sunrise — the world\'s most magical morning'],['🕌','Istanbul straddles two continents — breakfast in Europe, dinner in Asia'],['🏖️','Turquoise Coast beaches rival the Maldives at a third of the price']],love:'"East meets West — aur dono best."'},
+    'almaty':{n:'Almaty',tz:5,temp:'15-30°C',best:'May-Sep',facts:[['🏔️','Big Almaty Lake sits at 2,511m — turquoise water surrounded by snow peaks'],['⛷️','Shymbulak ski resort is 25 minutes from the city centre'],['🍎','Almaty means "father of apples" — apples originated here']],love:'"Central Asia ka hidden gem — abhi jao, bheed se pehle."'},
+    'baku':{n:'Baku',tz:4,temp:'15-30°C',best:'Apr-Jun, Sep-Oct',facts:[['🔥','Yanar Dag — a hillside burning naturally for 4,000 years'],['🏙️','Flame Towers light up like fire every night'],['🏛️','Old City (Icherisheher) is a UNESCO site with 12th-century walls']],love:'"Europe ka feel, aadhi cost mein."'}
   };
 
   function getDestSlug(){
@@ -158,7 +90,6 @@
       '<div class="ve-exp-chips">'+
         '<span class="ve-exp-chip">🕐 Local time <b>'+hh+':'+mm+' '+ampm+'</b></span>'+
         '<span class="ve-exp-chip">🌡️ <b>'+d.temp+'</b></span>'+
-        '<span class="ve-exp-chip">💱 <b>'+d.cur+'</b></span>'+
         '<span class="ve-exp-chip">📅 Best <b>'+d.best+'</b></span>'+
       '</div>'+
       '<div class="ve-exp-facts">'+factsHtml+'</div>'+
@@ -202,57 +133,8 @@
 
 
   /* ═══ 7. BUYER BOOST — ratings, EMI, urgency, free-cancel (MMT-style) ═══ */
-  function seedRand(i){ var x = Math.sin(i * 9301 + 49297) * 233280; return x - Math.floor(x); }
-  function initPkgBoost(){
-    var cards = document.querySelectorAll('.pkg-card');
-    if(!cards.length) return;
-    cards.forEach(function(card, i){
-      if(card.dataset.veBoost) return;
-      card.dataset.veBoost = '1';
-      var body = card.querySelector('.pkg-card-body') || card;
-      var title = card.querySelector('.pkg-card-title');
-      /* Rating row */
-      var rating = (4.6 + seedRand(i) * 0.3).toFixed(1);
-      var reviews = 60 + Math.floor(seedRand(i + 7) * 160);
-      var rEl = document.createElement('div');
-      rEl.className = 've-rating';
-      rEl.innerHTML = '<span class="ve-stars">★★★★★</span><b>' + rating + '</b><span>(' + reviews + ' traveller reviews)</span>';
-      if(title && title.parentNode) title.parentNode.insertBefore(rEl, title.nextSibling);
-      /* Urgency on every 2nd-3rd card */
-      if(i % 3 !== 1){
-        var booked = 5 + Math.floor(seedRand(i + 13) * 9);
-        var uEl = document.createElement('div');
-        uEl.className = 've-urgency';
-        uEl.innerHTML = '🔥 ' + booked + ' travellers booked this week';
-        if(rEl.parentNode) rEl.parentNode.insertBefore(uEl, rEl.nextSibling);
-      }
-      /* EMI + free cancellation under price */
-      var priceBox = card.querySelector('.pkg-card-price');
-      var amtEl = card.querySelector('.pkg-card-price-amt');
-      if(priceBox && amtEl){
-        var amt = parseInt((amtEl.textContent || '').replace(/[^0-9]/g, ''), 10);
-        if(amt > 5000){
-          var emi = Math.round(amt / 12);
-          var eEl = document.createElement('div');
-          eEl.className = 've-emi';
-          eEl.textContent = 'or ₹' + emi.toLocaleString('en-IN') + '/month EMI · No-cost options available';
-          priceBox.appendChild(eEl);
-        }
-        var fc = document.createElement('div');
-        fc.className = 've-freecancel';
-        fc.textContent = '✓ Free date change · ✓ 100% refundable booking deposit';
-        priceBox.appendChild(fc);
-      }
-    });
-    /* Trust strip after first pkg-grid */
-    var grid = document.querySelector('.pkg-grid');
-    if(grid && !document.querySelector('.ve-trust')){
-      var t = document.createElement('div');
-      t.className = 've-trust';
-      t.innerHTML = '<span>🛡️ Price Match Guarantee</span><span>🤝 24×7 Trip Support</span><span>✈️ 10,000+ Happy Travellers</span><span>🏆 35+ Yrs Industry Experts</span>';
-      grid.parentNode.insertBefore(t, grid);
-    }
-  }
+
+
 
   /* ═══ 8. STICKY MOBILE CTA BAR ═══ */
   function initStickyCTA(){
@@ -262,7 +144,7 @@
     bar.id = 've-ctabar';
     bar.innerHTML =
       '<a class="cta-call" href="tel:+917009659048">📞 Call Now</a>' +
-      '<a class="cta-wa" href="https://wa.me/917009659048?text=Hi%20Voyage-Ed!%20Package%20quote%20chahiye" target="_blank" rel="noopener">💬 WhatsApp</a>' +
+      '<a class="cta-wa" href="https://wa.me/917009659048?text=Hi%20Voyage-Ed%2C%20I%20would%20like%20a%20quote" target="_blank" rel="noopener">💬 WhatsApp</a>' +
       '<a class="cta-quote" href="#" onclick="if(typeof veOpen===\'function\'){veOpen();}return false;">✨ Free Quote</a>';
     document.body.appendChild(bar);
     document.body.classList.add('ve-has-bar');
@@ -324,12 +206,12 @@
       overlay.innerHTML =
         '<div class="ve-exit-card">' +
           '<button class="ve-exit-x" aria-label="Close">&times;</button>' +
-          '<div class="ve-exit-badge">WAIT — DON\'T MISS THIS</div>' +
-          '<h2>Get a FREE Trip Quote in 1 Hour ✈️</h2>' +
-          '<p>Leave your number and our travel expert will send you the best package price — no obligation. We\'ve helped 10,000+ travellers from North India.</p>' +
+          '<div class="ve-exit-badge">Before you go</div>' +
+          '<h2>Shall we plan it for you?</h2>' +
+          '<p>Leave your number and a planner will call you within 24 hours with a price. There is nothing to pay for a quote.</p>' +
           '<input id="ve-exit-name" type="text" placeholder="Your name" />' +
           '<input id="ve-exit-phone" type="tel" placeholder="Phone / WhatsApp number" />' +
-          '<button id="ve-exit-btn" type="button">Get My Free Quote →</button>' +
+          '<button id="ve-exit-btn" type="button">Call me back</button>' +
           '<div id="ve-exit-msg"></div>' +
           '<div class="ve-exit-or">or <a href="https://wa.me/917009659048?text=Hi%20Voyage-Ed!%20I%20want%20a%20trip%20quote" target="_blank" rel="noopener">message us on WhatsApp</a></div>' +
         '</div>';
@@ -394,114 +276,11 @@
   /* ═══ GA4 CONVERSION TRACKING (WhatsApp, Call, Forms) ═══ */
 
   /* ═══ CINEMATIC PACK — film-grade visual layer ═══ */
-  function initCinematicPack(){
-    if(document.getElementById('ve-cine-css')) return;
-    var s=document.createElement('style'); s.id='ve-cine-css';
-    s.textContent=`
-/* 1. FILM GRAIN — subtle cinematic texture over hero sections */
-.hero::after,section[class*=hero]::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;z-index:2;
-background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero{position:relative}
-/* 2. GOLD SHIMMER on main headings */
-@keyframes veShimmer{0%{background-position:-200% center}100%{background-position:200% center}}
-.hero h1{background:linear-gradient(110deg,#fff 40%,#f0c842 50%,#fff 60%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:veShimmer 6s linear infinite}
-/* 3. 3D CARD TILT — destination cards feel alive */
-.dcard,.art-card{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s!important;will-change:transform}
-.dcard:hover,.art-card:hover{box-shadow:0 30px 60px -18px rgba(13,27,62,.45)!important}
-/* 4. PAGE CURTAIN REVEAL on load */
-#ve-curtain{position:fixed;inset:0;z-index:999999;background:linear-gradient(150deg,#0a1530,#13265c);display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s}
-#ve-curtain.gone{opacity:0;visibility:hidden}
-#ve-curtain .cur-logo{font-family:'Playfair Display',Georgia,serif;color:#f0c842;font-size:26px;letter-spacing:4px;animation:vePulse 1.2s ease infinite alternate}
-@keyframes vePulse{from{opacity:.5;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
-/* 5. GOLD UNDERLINE sweep on nav links */
-nav ul a{position:relative}
-nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:linear-gradient(90deg,#f0c842,#c9961a);transition:width .3s}
-nav ul a:hover::after{width:100%}
-@media(prefers-reduced-motion:reduce){.hero h1{animation:none}.dcard,.art-card{transition:none!important}}`;
-    document.head.appendChild(s);
 
-    /* Curtain reveal (only once per session, super fast) */
-    try{
-      if(!sessionStorage.getItem('veCurtain')){
-        sessionStorage.setItem('veCurtain','1');
-        var c=document.createElement('div'); c.id='ve-curtain';
-        c.innerHTML='<div class="cur-logo">VOYAGE-ED</div>';
-        document.body.appendChild(c);
-        setTimeout(function(){ c.classList.add('gone'); setTimeout(function(){c.remove();},700); }, 650);
-      }
-    }catch(e){}
 
-    /* 3D tilt physics on cards (desktop only) */
-    if(window.matchMedia('(hover:hover)').matches){
-      document.addEventListener('mousemove', function(e){
-        var card = e.target.closest && e.target.closest('.dcard, .art-card');
-        if(!card) return;
-        var r = card.getBoundingClientRect();
-        var x = (e.clientX - r.left)/r.width - .5;
-        var y = (e.clientY - r.top)/r.height - .5;
-        card.style.transform = 'perspective(900px) rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg) translateY(-4px)';
-      }, {passive:true});
-      document.addEventListener('mouseout', function(e){
-        var card = e.target.closest && e.target.closest('.dcard, .art-card');
-        if(card && (!e.relatedTarget || !card.contains(e.relatedTarget))) card.style.transform='';
-      }, true);
-    }
-  }
 
-  function initConversionTracking(){
-    function track(name, params){
-      try{ if(typeof gtag==='function') gtag('event', name, params||{}); }catch(e){}
-    }
-    // Track every WhatsApp click site-wide
-    document.addEventListener('click', function(e){
-      var a = e.target.closest && e.target.closest('a');
-      if(!a) return;
-      var href = a.getAttribute('href')||'';
-      if(href.indexOf('wa.me')>-1){
-        track('whatsapp_click', {link_url:href, page:location.pathname, event_category:'lead'});
-      } else if(href.indexOf('tel:')===0){
-        track('phone_click', {phone:href.replace('tel:',''), page:location.pathname, event_category:'lead'});
-      } else if(href.indexOf('mailto:')===0){
-        track('email_click', {page:location.pathname, event_category:'lead'});
-      }
-    }, true);
-    // Track form submits (lead forms, exit popup, quick-lead)
-    document.addEventListener('click', function(e){
-      var b = e.target.closest && e.target.closest('button');
-      if(!b) return;
-      var id = b.id||'';
-      if(id==='ql-btn') track('lead_form_submit', {form:'blog_quick_lead', page:location.pathname, event_category:'lead'});
-      if(id==='ve-exit-btn') track('lead_form_submit', {form:'exit_popup', page:location.pathname, event_category:'lead'});
-    }, true);
-    // Scroll depth (75% = engaged reader)
-    var fired75=false;
-    window.addEventListener('scroll', function(){
-      if(fired75) return;
-      var d=(window.scrollY+window.innerHeight)/document.documentElement.scrollHeight;
-      if(d>0.75){ fired75=true; track('scroll_75', {page:location.pathname}); }
-    }, {passive:true});
-  }
 
-  function initBeautyPack(){
-    if(document.getElementById('ve-beauty-css')) return;
-    var s=document.createElement('style'); s.id='ve-beauty-css';
-    s.textContent=`
-/* ═══ VOYAGE-ED PREMIUM BEAUTY PACK ═══ */
-::-webkit-scrollbar{width:10px}
-::-webkit-scrollbar-track{background:#0d1b3e}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#c9961a,#f0c842);border-radius:5px;border:2px solid #0d1b3e}
-::-webkit-scrollbar-thumb:hover{background:#f0c842}
-::selection{background:#c9961a;color:#fff}
-::-moz-selection{background:#c9961a;color:#fff}
-img{transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s}
-a:focus-visible,button:focus-visible{outline:2px solid #c9961a;outline-offset:3px;border-radius:4px}
-.dcard-price b,.art-card-title{background:linear-gradient(90deg,#0d1b3e,#1a3060);-webkit-background-clip:text}
-h1,h2{letter-spacing:.01em}
-.cta-btn,.nav-cta,button[class*=btn]{transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s!important}
-.cta-btn:hover,.nav-cta:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 12px 30px -8px rgba(201,150,26,.5)!important}
-`;
-    document.head.appendChild(s);
-  }
+
   function initExitStyles(){
     if(document.getElementById('ve-exit-css')) return;
     var s=document.createElement('style'); s.id='ve-exit-css';
@@ -713,25 +492,33 @@ h1,h2{letter-spacing:.01em}
     }, true);
   }
 
+  /* Enquiries from the pop-up form also go to the CRM. The homepage script already does this itself. */
+  function initFormToCRM(){
+    var f=document.getElementById('veForm'); if(!f) return;
+    var already=[].some.call(document.scripts,function(x){return !x.src&&x.textContent.indexOf('Website Enquiry Form')>-1}); if(already) return;
+    f.addEventListener('submit',function(){
+      var v=function(n){var e=f.elements[n];return e&&e.value?String(e.value).trim():''};
+      if(v('_gotcha')||v('name').length<2||v('phone').replace(/\D/g,'').length<8) return;
+      if(f.checkValidity&&!f.checkValidity()) return;
+      var key=v('name')+v('phone')+v('message'); if(f._sent===key) return; f._sent=key;
+      fetch('https://voyage-crm.onrender.com/api/leads/webhook',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({clientName:v('name'),contactNo:v('phone'),email:v('email'),destination:v('destination')||document.title.split('|')[0].trim(),source:'Website Enquiry Form',modeOfQuery:'Website',remarks:[v('message'),v('travellers')&&'Travellers: '+v('travellers'),v('travel_date')&&'Date: '+v('travel_date'),'Page: '+location.pathname].filter(Boolean).join('. ')})}).catch(function(){});
+    },true);
+  }
+
   function init(){
-    initPkgBoost();
+    initFormToCRM();
+    var home=document.body.classList.contains('home');
     initStickyCTA();
     initDestExperience();
     initLeadCapture();
     injectStyles();
     initReveals();
-    initMarquee();
-    initToasts();
-    initParallax();
-    initBackToTop();
+    if(!home)initBackToTop();
     initLazyFade();
     initBlogProgress();
-    initCinematicPack();
-    initConversionTracking();
-    initBeautyPack();
     initConversionTracking();
     initExitStyles();
-    initExitIntent();
+    if(!home)initExitIntent();
     initSearchStyles();
     initSearch();
   }

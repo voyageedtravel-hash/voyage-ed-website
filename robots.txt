@@ -8,6 +8,7 @@
 User-agent: *
 Allow: /
 Disallow: /package.html
+Disallow: /_build/
 
 User-agent: Googlebot
 Allow: /

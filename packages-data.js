@@ -363,7 +363,7 @@ const VOYAGE_PACKAGES = {
       },
     ],
     faqs: [
-      { q: "Do I need a visa for Thailand?", a: "As of 2024, Indians get visa-free entry for 60 days for tourism." },
+      { q: "Do I need a visa for Thailand?", a: "Indians get visa-free entry for tourism for up to 30 days (cut from 60 days on 15 September 2026)." },
       { q: "Is Thailand safe?", a: "Yes, Thailand is very safe for tourists. Pattaya nightlife areas should be navigated with normal city precautions." },
       { q: "Best time to visit Thailand?", a: "November to March — pleasant weather, less rain, ideal for islands and beaches." },
     ],

@@ -17,9 +17,6 @@
 <link rel="icon" type="image/png" href="logo.png"/>
 <link rel="apple-touch-icon" href="logo.png"/>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,600&family=Raleway:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
 <style>
 :root{
   --navy:#0d1b3e; --navy2:#162347; --navy-d:#070f26;
@@ -405,33 +402,13 @@ img[data-failed="true"]{display:none!important}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How can I contact Voyage-Ed Travels?","acceptedAnswer":{"@type":"Answer","text":"Contact Voyage-Ed at +91 7009659048 (WhatsApp/Call), enquiry@voyage-ed.com, or visit voyage-ed.com. Office: Block-F, GMADA Aerocity, Mohali, Punjab. Response within 2 hours."}},
-{"@type":"Question","name":"What destinations does Voyage-Ed offer packages for?","acceptedAnswer":{"@type":"Answer","text":"Voyage-Ed offers packages to 57+ destinations including Thailand (₹25,300), Bali (₹30,800), Dubai (₹32,900), Kashmir (₹11,400), Georgia (₹48,100), Europe (₹177,100), Canada flights, and domestic India. Custom honeymoon and group packages available."}}
+{"@type":"Question","name":"What destinations does Voyage-Ed offer packages for?","acceptedAnswer":{"@type":"Answer","text":"Voyage-Ed offers packages to 57+ destinations including Thailand (₹25,300), Bali (₹30,800), Dubai (₹32,900), Kashmir (₹17,700), Georgia (₹48,100), Europe (₹177,100), Canada flights, and domestic India. Custom honeymoon and group packages available."}}
 ]}</script>
 <style>@keyframes veDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.45;transform:scale(1.4)}}</style>
+<link rel="stylesheet" href="/assets/theme.css?v=1"/>
 </head>
-<body>
-
-<div class="pbanner">🛂 <strong>Tourist Visa Services</strong> &nbsp;|&nbsp; 30+ Countries · Document Filing · End-to-End Support &nbsp;|&nbsp; Call <strong>+91 7009 659 048</strong></div>
-
-<nav>
-  <a href="index.html" class="nav-logo" aria-label="Voyage-Ed Travels — Home">
-    <img src="logo.png" alt="Voyage-Ed Travels"/>
-  </a>
-  <button class="hamburger" onclick="this.classList.toggle('active');document.querySelector('nav ul').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
-  <ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="travel.html">Travel</a></li>
-    <li><a href="/special-fares/" style="display:inline-flex;align-items:center;gap:5px"><span style="font-size:15px">🔔</span>Special Blocked Fares<span style="display:inline-block;width:7px;height:7px;background:#e11d48;border-radius:50%;margin-left:2px;box-shadow:0 0 8px rgba(225,29,72,0.9);animation:veDot 1.4s infinite"></span></a></li>
-    <li><a href="domestic.html">Domestic</a></li>
-    <li><a href="international.html">International</a></li>
-    <li><a href="visa.html" class="active">Visa</a></li>
-    <li><a href="education.html">Education</a></li>
-    <li><a href="blog.html">Blog</a></li>
-    <li><a href="/lms/login.html" style="color:#c9961a;font-weight:700" title="GDS training students login — Amadeus AI Tutor">🎓 Student Login</a></li>
-
-    <li><a href="#" class="ncta" onclick="openApply('General Enquiry','');return false">Enquire Now</a></li>
-  </ul>
-</nav>
+<body class="ve">
+<!--ve-top--><header class="ve-top"><a class="vl" href="/"><img src="/logo.png" alt="Voyage-Ed Travels, home" width="130" height="46"></a><ul id="veMenu"><li><a href="/international">Abroad</a></li><li><a href="/domestic">India</a></li><li><a href="/special-fares/">Special fares</a></li><li><a href="/visa" aria-current="page">Visas</a></li><li><a href="/education">Training</a></li><li><a href="/blog">Guides</a></li><li><a href="/lms/login.html">Student login</a></li></ul><button class="ve-ic ve-find" type="button" aria-label="Search" onclick="document.getElementById('ve-search-trigger')&&document.getElementById('ve-search-trigger').click()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6.500"/><path d="M13.500 13.500L19 19"/></svg></button><a class="ve-cta" href="/#ask" onclick="if(typeof veOpen==='function'){veOpen();return false}">Plan my trip</a><button class="ve-ic ve-burger" type="button" aria-label="Menu" aria-expanded="false" onclick="var m=document.getElementById('veMenu'),o=m.classList.toggle('open');this.setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':''"><svg viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M1 2h20M1 8h20M1 14h13"/></svg></button></header><!--/ve-top-->
 
 <!-- HERO -->
 <section class="phero">
@@ -619,47 +596,7 @@ img[data-failed="true"]{display:none!important}
   </div>
 </section>
 
-<footer>
-  <div class="ft-inner">
-    <div class="ft-grid">
-      <div>
-        <div class="ft-logo"><img src="logo.png" alt="Voyage-Ed Travels"/></div>
-        <p class="ft-tag">India's one-stop solution for travel and travel-industry education. Backed by 35+ years across GDS, OTAs &amp; Travel Management Companies.</p>
-      </div>
-      <div class="ft-col">
-        <h4>Travel</h4>
-        <ul>
-          <li><a href="travel.html">All Destinations</a></li>
-          <li><a href="domestic.html">Domestic India</a></li>
-          <li><a href="international.html">International</a></li>
-          <li><a href="visa.html">Visa Services</a></li>
-        </ul>
-      </div>
-      <div class="ft-col">
-        <h4>Education</h4>
-        <ul>
-          <li><a href="education.html#combo">Combo — ₹24,999</a></li>
-          <li><a href="education.html#basic">Basic GDS — ₹19,999</a></li>
-          <li><a href="education.html#advanced">Advanced — ₹36,999</a></li>
-          <li><a href="education.html#colleges">For Colleges</a></li>
-        </ul>
-      </div>
-      <div class="ft-col">
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="tel:+917009659048">+91 7009 659 048</a></li>
-          <li><a href="tel:+919818794296">+91 9818 794 296</a></li>
-          <li><a href="mailto:enquiry@voyage-ed.com">enquiry@voyage-ed.com</a></li>
-          <li><a href="#">Block-F, GMADA Aerocity, Mohali</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="ft-bot">
-      <p>© 2026 <span class="ft-gold">Voyage-Ed</span>. All rights reserved.</p>
-      <p>Suite 315, Regus, 3rd Floor, Showroom 250-251, Block-F, GMADA Aerocity, Sahibzada Ajit Singh Nagar, Punjab 140306</p>
-    </div>
-  </div>
-</footer>
+<!--ve-end--><footer class="ve-end"><div class="g"><div><img src="/logo.png" alt="Voyage-Ed Travels" width="160" height="58" loading="lazy"><p>Suite 315, Regus, 3rd Floor, Block F, GMADA Aerocity, Mohali, Punjab 140306</p></div><div><h3>Trips</h3><a href="/international">Abroad</a><a href="/domestic">India</a><a href="/special-fares/">Special fares</a><a href="/canada-flights">Canada flights</a><a href="/visa">Visas</a></div><div><h3>Voyage-Ed</h3><a href="/education">Training</a><a href="/lms/login.html">Student login</a><a href="/blog">Guides</a><a href="/travel-agent-chandigarh">Find us</a><a href="/privacy-policy">Privacy</a></div><div><h3>Talk to us</h3><a href="tel:+917009659048">+91 70096 59048</a><a href="tel:+919818794296">+91 98187 94296</a><a href="mailto:enquiry@voyage-ed.com">enquiry@voyage-ed.com</a><a href="https://www.instagram.com/voyage.ed" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1Eo7P7LuBf/" target="_blank" rel="noopener">Facebook</a></div></div><p class="b">© 2026 Voyage-Ed Travels</p></footer><!--/ve-end-->
 
 <script>
 /* ============================================================
@@ -1191,7 +1128,7 @@ document.addEventListener('DOMContentLoaded',function(){
 @keyframes veBounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
 </style>
 
-<div id="ve-trigger" onclick="veOpen()">
+<div id="ve-trigger" onclick="veChatOpen()">
   <div class="ve-pulse"></div>
   <div class="ve-t-icon">✈️</div>
   <div class="ve-t-txt"><span>Plan My Trip</span><span>AI POWERED</span></div>
@@ -1205,7 +1142,7 @@ document.addEventListener('DOMContentLoaded',function(){
           <div class="ve-logo-box">✈</div>
           <div><div class="ve-brand-name">Voyage-Ed</div><div class="ve-brand-tag">AI Travel Planner</div></div>
         </div>
-        <button class="ve-x" onclick="veClose()">✕</button>
+        <button class="ve-x" onclick="veChatClose()">✕</button>
       </div>
       <div class="ve-hdr-sub">Powered by AI · Instant itineraries · Free</div>
     </div>
@@ -1290,8 +1227,9 @@ For non-destination queries (visa, tips, contact etc) → answer helpfully WITHO
 DISCLAIMER LINE: Always add at end of price quotes: "💡 Prices not guaranteed — contact our expert for confirmed rates."`
 };
 
-window.veOpen=function(){document.getElementById('ve-overlay').classList.add('ve-open');setTimeout(function(){document.getElementById('ve-pre-name').focus()},300)};
+window.veChatOpen=function(){document.getElementById('ve-overlay').classList.add('ve-open');setTimeout(function(){document.getElementById('ve-pre-name').focus()},300)};
 
+if(!window.veOpen)window.veOpen=window.veChatOpen;
 window.veStartChat=function(){
   var name=(document.getElementById('ve-pre-name')||{}).value||'';
   var phone=(document.getElementById('ve-pre-phone')||{}).value||'';
@@ -1319,8 +1257,8 @@ window.veStartChat=function(){
   veMsg('ai','Namaste **'+name+'** ji! 🙏 Welcome to Voyage-Ed AI Agent.\n\n*Fair warning: I am powered by AI with big dreams but small experience. Think of me as your enthusiastic intern — helpful, but for bookings and guaranteed pricing, our senior experts are just a call away!* 😄\n\n💡 **My prices are estimates only** — not guaranteed. For confirmed rates, speak to our expert.\n\nNow, where would you like to go? 🌍');
   setTimeout(function(){document.getElementById('ve-input').focus()},300);
 };
-window.veClose=function(){document.getElementById('ve-overlay').classList.remove('ve-open')};
-window.veOverlayClick=function(e){if(e.target===document.getElementById('ve-overlay'))veClose()};
+window.veChatClose=function(){document.getElementById('ve-overlay').classList.remove('ve-open')};
+window.veOverlayClick=function(e){if(e.target===document.getElementById('ve-overlay'))veChatClose()};
 window.veResize=function(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,80)+'px'};
 window.veKey=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();veSend()}};
 window.veChip=function(t){document.getElementById('ve-input').value=t;veSend();document.getElementById('ve-chips').style.display='none'};
@@ -1468,9 +1406,9 @@ window.veSend=async function(){
   if(VE.history.filter(function(m){return m.role==='user'}).length>1)VE.leadShown=false;
   VE.loading=true;document.getElementById('ve-go').disabled=true;veTyping();
   try{
-    var r=await fetch('https://voyage-ed-mcp.onrender.com/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:VE.sys,messages:VE.history})});
+    var r=await fetch('https://voyage-ed-mcp.onrender.com/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,system:VE.sys,messages:VE.history})});
     var data=await r.json();veRmTyping();
-    var reply=data.content&&data.content[0]?data.content[0].text:'Sorry, ek second issue aa gaya! Please WhatsApp karein.';
+    var reply=((data.content||[]).filter(function(b){return b.type==='text'})[0]||{}).text||'Sorry, I could not answer that just now. Please WhatsApp us on +91 70096 59048.';
     VE.history.push({role:'assistant',content:reply});veMsg('ai',reply);
   // Log conversation to database
   try {
@@ -1491,7 +1429,7 @@ window.veSend=async function(){
       })
     }).catch(function(){});
   } catch(e) {}
-  }catch(e){veRmTyping();veMsg('ai','Kuch issue aa gaya 😅\n\nDirectly WhatsApp karein — instant response milega!\n\nREADY_FOR_LEAD');
+  }catch(e){veRmTyping();veMsg('ai','I could not reach our server just now. Please WhatsApp us on +91 70096 59048 and a planner will reply.\n\nREADY_FOR_LEAD');
   // Log as unanswered
   try {
     var lastQ = VE.history.filter(function(m){return m.role==='user'}).slice(-1)[0];
@@ -1526,6 +1464,6 @@ veMsg('ai','Namaste! 🙏 I\'m **Voyage-Ed AI Agent** — your AI travel assista
 @keyframes waBubbleIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
 </style>
 <a href="https://wa.me/917009659048?text=Hi%20Voyage-Ed!" target="_blank" rel="noopener" aria-label="WhatsApp" class="wa-float-clean" style="position:fixed;bottom:22px;left:16px;z-index:9998;width:54px;height:54px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(37,211,102,.4);text-decoration:none"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
-<script src="/assets/enhance.js?v=12" defer></script>
+<script src="/assets/enhance.js?v=16" defer></script>
 </body>
 </html>

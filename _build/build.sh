@@ -1,0 +1,1 @@
+cd /home/claude/web3d && npx esbuild world.js --bundle --format=esm --minify --target=es2020 --outfile=/home/claude/voyage-ed-website/assets/3d/world.js 2>&1 | tail -3 && gzip -c /home/claude/voyage-ed-website/assets/3d/world.js | wc -c
