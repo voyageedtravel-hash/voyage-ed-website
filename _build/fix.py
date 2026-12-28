@@ -57,7 +57,7 @@ for f in F:
     s=s.replace('../cheapest-time-fly-delhi-toronto-2026-2027.html','/blog/cheapest-time-fly-delhi-toronto-2026-2027')
     s=re.sub(r'(href=")/about\.html',r'\1/#people',s); s=re.sub(r'(href=")/contact\.html',r'\1/#ask',s)
     s=re.sub(r'enhance\.js\?v=\d+','enhance.js?v=16',s); s=re.sub(r'site\.css(\?v=\d+)?"','site.css?v=16"',s)
-    if f.startswith('travel-agent-') and 'og:image' not in s: s=s.replace('</head>','<meta property="og:image" content="https://voyage-ed.com/assets/3d/share.jpg"/>\n</head>',1); C['share pictures added']+=1
+    if f.startswith('travel-agent-') and 'og:image' not in s: s=s.replace('</head>','<meta property="og:image" content="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&h=630&q=80&fit=crop"/>\n</head>',1); C['share pictures added']+=1
     if s!=a: open(f,'w',encoding='utf8').write(s); C['files changed']+=1
 if os.path.exists('image-audit.html'): os.remove('image-audit.html'); C['internal test page removed']+=1
 sm=rd('sitemap.xml'); have=set(re.findall(r'<loc>([^<]+)</loc>',sm)); add=''

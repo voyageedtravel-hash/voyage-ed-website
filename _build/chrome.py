@@ -24,9 +24,10 @@ for f in glob.glob('**/*.html',recursive=True):
     elif '<footer' in s: s=re.sub(r'<footer[^>]*>.*?</footer>',lambda m:FOOT,s,count=1,flags=re.S)
     else: s=s.replace('</body>',FOOT+'\n</body>',1)
     s=re.sub(r'<body(?![^>]*\bve\b)([^>]*)>',lambda m:'<body class="ve"'+m[1]+'>' if 'class=' not in m[1] else '<body'+m[1].replace('class="','class="ve ')+'>',s,count=1)
-    if 'assets/theme.css' not in s: s=s.replace('</head>','<link rel="stylesheet" href="/assets/theme.css?v=1"/>\n</head>',1)
+    if 'assets/theme.css' not in s: s=s.replace('</head>','<link rel="stylesheet" href="/assets/theme.css?v=2"/>\n</head>',1)
+    s=re.sub(r'(theme\.css|place\.js)\?v=1',r'\1?v=2',s); s=s.replace('https://voyage-ed.com/assets/3d/share.jpg','https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&h=630&q=80&fit=crop')
     s=re.sub(r'[ \t]*<link[^>]+fonts\.(?:googleapis|gstatic)\.com[^>]*>\n?','',s)
-    if re.fullmatch(r'[\w-]+-packages\.html',f) and 'assets/place.js' not in s: s=s.replace('</body>','<script type="module" src="/assets/place.js?v=1"></script>\n</body>',1)
+    if re.fullmatch(r'[\w-]+-packages\.html',f) and 'assets/place.js' not in s: s=s.replace('</body>','<script type="module" src="/assets/place.js?v=2"></script>\n</body>',1)
     if f.startswith('special-fares') and 'enhance.js' not in s: s=s.replace('</body>','<script src="/assets/enhance.js?v=16" defer></script>\n</body>',1)
     if s!=a: open(f,'w',encoding='utf8').write(s); C['pages']+=1
 for n in('theme.css','place.js'): open('assets/'+n,'w').write(open('/home/claude/web3d/src/'+n).read())
