@@ -1079,7 +1079,7 @@ if (form) {
 
     overlay.classList.add('show');
     document.body.classList.add('ve-modal-open');
-    setTimeout(function(){ document.getElementById('veName').focus(); }, 200);
+    setTimeout(function(){ (document.getElementById('veName')||{focus:function(){}}).focus(); }, 200);
   };
 
   window.veClose = function(){
@@ -1356,7 +1356,7 @@ For non-destination queries (visa, tips, contact etc) → answer helpfully WITHO
 DISCLAIMER LINE: Always add at end of price quotes: "💡 Prices not guaranteed — contact our expert for confirmed rates."`
 };
 
-window.veChatOpen=function(){document.getElementById('ve-overlay').classList.add('ve-open');setTimeout(function(){document.getElementById('ve-pre-name').focus()},300)};
+window.veChatOpen=function(){document.getElementById('ve-overlay').classList.add('ve-open');setTimeout(function(){(document.getElementById('ve-pre-name')||{focus:function(){}}).focus()},300)};
 
 if(!window.veOpen)window.veOpen=window.veChatOpen;
 window.veStartChat=function(){
@@ -1384,7 +1384,7 @@ window.veStartChat=function(){
   chatMain.style.display='flex';
   // Personalized greeting
   veMsg('ai','Namaste **'+name+'** ji! 🙏 Welcome to Voyage-Ed AI Agent.\n\n*Fair warning: I am powered by AI with big dreams but small experience. Think of me as your enthusiastic intern — helpful, but for bookings and guaranteed pricing, our senior experts are just a call away!* 😄\n\n💡 **My prices are estimates only** — not guaranteed. For confirmed rates, speak to our expert.\n\nNow, where would you like to go? 🌍');
-  setTimeout(function(){document.getElementById('ve-input').focus()},300);
+  setTimeout(function(){(document.getElementById('ve-input')||{focus:function(){}}).focus()},300);
 };
 window.veChatClose=function(){document.getElementById('ve-overlay').classList.remove('ve-open')};
 window.veOverlayClick=function(e){if(e.target===document.getElementById('ve-overlay'))veChatClose()};

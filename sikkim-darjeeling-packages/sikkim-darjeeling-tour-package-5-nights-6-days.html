@@ -389,7 +389,7 @@ TASK: For any destination query → give exciting Day 1/Day 2/Day 3 itinerary wi
 For non-destination queries answer helpfully without READY_FOR_LEAD.`
 };
 
-window.veChatOpen=function(){document.getElementById('ve-overlay').classList.add('ve-open');setTimeout(function(){document.getElementById('ve-input').focus()},300)};
+window.veChatOpen=function(){document.getElementById('ve-overlay').classList.add('ve-open');setTimeout(function(){(document.getElementById('ve-input')||{focus:function(){}}).focus()},300)};
 window.veChatClose=function(){document.getElementById('ve-overlay').classList.remove('ve-open')};
 window.veOverlayClick=function(e){if(e.target===document.getElementById('ve-overlay'))veChatClose()};
 window.veResize=function(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,80)+'px'};
